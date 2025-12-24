@@ -1,0 +1,6 @@
+{
+    "markdownlint.config": {
+        "MD0024": false
+    },
+    "python-envs.pythonProjects": []
+}
