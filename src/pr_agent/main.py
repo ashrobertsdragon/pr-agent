@@ -101,7 +101,7 @@ def run_app(args: list[str] | None = None) -> bool:
         print(f"Configuration error: {e}")
         return True
 
-    repo = get_repo()
+    repo = get_repo(settings.repository)
     diff = _get_diff(repo, settings)
     print(f"Generating {str(settings.command)} using {settings.model}...")
 

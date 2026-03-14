@@ -8,9 +8,14 @@ wheels/
 
 # Virtual environments
 .venv
+.env
 
 # coverage
 .coverage
 coverage.json
 *.xml
 *.log
+
+# Caches
+.mypy_cache/
+.pytest_cache/

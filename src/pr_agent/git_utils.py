@@ -35,7 +35,7 @@ def get_diff(other: str | Commit, repo: Repo) -> str:
     Returns:
         The diff of staged changes.
     """
-    diff_index = repo.index.diff(other, create_patch=True)
+    diff_index = repo.index.diff(other, create_patch=True, R=True)
     diffs: list[str] = []
     for diff in diff_index:
         if not diff.diff:

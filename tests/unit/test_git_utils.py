@@ -84,3 +84,25 @@ def test_get_current_branch(test_repo: Repo) -> None:
 
     test_repo.create_head("test-branch").checkout()
     assert get_current_branch(test_repo) == "test-branch"
+
+
+def test_get_diff_direction(test_repo: Repo) -> None:
+    """Test get_diff returns correct direction (additions as +)."""
+    new_file = Path("direction_test.txt")
+    new_file.write_text("New Content")
+    test_repo.index.add([str(new_file)])
+
+    diff_commit = get_diff(test_repo.head.commit, test_repo)
+    assert "+New Content" in diff_commit
+    assert "-New Content" not in diff_commit
+
+    feature_branch = test_repo.create_head("feature")
+    feature_branch.checkout()
+
+    feature_file = Path("feature.txt")
+    feature_file.write_text("Feature Content")
+    test_repo.index.add([str(feature_file)])
+
+    diff_pr = get_diff("master", test_repo)
+    assert "+Feature Content" in diff_pr
+    assert "-Feature Content" not in diff_pr
